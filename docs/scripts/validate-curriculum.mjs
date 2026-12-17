@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const docsDir = path.resolve(path.dirname(new URL(import.meta.url).pathname.slice(1)), '..');
+const docsDir = path.resolve(import.meta.dirname, '..');
 const rootDir = path.resolve(docsDir, '..');
 
 function parseCsv(text) {

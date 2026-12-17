@@ -31,7 +31,7 @@ import {
 } from '../packages/db/src/index.ts';
 import { DisabledPermissionCollector, PursuitApplicationService } from '../packages/services/src/index.ts';
 
-const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.slice(1)), '..');
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const SCHEMA_DIR = path.join(REPO_ROOT, 'docs', 'schema');
 const LIB_JSON = path.join(REPO_ROOT, 'docs', 'RESOURCE-LIBRARY.json');
 

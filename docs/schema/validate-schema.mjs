@@ -4,8 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const schema0001Path = path.resolve(path.dirname(new URL(import.meta.url).pathname.slice(1)), '0001_the_pursuit.sql');
-const schema0002Path = path.resolve(path.dirname(new URL(import.meta.url).pathname.slice(1)), '0002_extensible_curriculum.sql');
+const schema0001Path = path.resolve(import.meta.dirname, '0001_the_pursuit.sql');
+const schema0002Path = path.resolve(import.meta.dirname, '0002_extensible_curriculum.sql');
 const sql0001 = fs.readFileSync(schema0001Path, 'utf8');
 const sql0002 = fs.readFileSync(schema0002Path, 'utf8');
 

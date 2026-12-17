@@ -11,7 +11,7 @@ import { computeDeduplicatedAttentionBucket } from '../packages/core/src/index.t
 import type { ActivityEventRecord } from '../packages/core/src/index.ts';
 import { PursuitRepository, PursuitSqliteConnection, runMigrations } from '../packages/db/src/index.ts';
 
-const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.slice(1)), '..');
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const SCHEMA_DIR = path.join(REPO_ROOT, 'docs', 'schema');
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pursuit-poc06-'));
 const dbFile = path.join(tmpDir, 'poc06.sqlite');
