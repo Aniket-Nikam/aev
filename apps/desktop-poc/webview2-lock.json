@@ -1,0 +1,27 @@
+{
+  "package": "Microsoft.Web.WebView2",
+  "version": "1.0.4402.50",
+  "sourceUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4402.50/microsoft.web.webview2.1.0.4402.50.nupkg",
+  "nupkgSha512Base64": "424rmGU0W+m74G3HM6s+MvPDZa8hGdIsU87vRgVDkzKg67q5Hp2t7quzdEXWqh1KkofUHkcgwHj2dZts1fDR0Q==",
+  "targetFramework": "net462",
+  "nativeRuntime": "win-x64",
+  "authenticodeSigner": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+  "files": {
+    "Microsoft.Web.WebView2.Core.dll": {
+      "bytes": 703840,
+      "sha256": "E0D7CE1A7CD11F5BA3CA15986EEF8FEE405B40B72AA69D0FA98030BAA910B9E7"
+    },
+    "Microsoft.Web.WebView2.WinForms.dll": {
+      "bytes": 38792,
+      "sha256": "8427511721A4CB7ADA8D0E4466A46EF34106A20F9DFDF51F3FF0B12D969EC494"
+    },
+    "WebView2Loader.dll": {
+      "bytes": 195424,
+      "sha256": "AAB9CEDC175F7C4173A864E4D8B5708CCDE7A2BD5FD07EA7365E85944E6AAFF3"
+    },
+    "LICENSE.txt": {
+      "bytes": 1487,
+      "sha256": "0AF8F1B807512AAE39C2AC1AA4D0CAE65CABECB6FD554B8439A5162A0D6ECA55"
+    }
+  }
+}

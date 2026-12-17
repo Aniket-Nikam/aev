@@ -1,0 +1,38 @@
+# Runtime data, local SQLite databases, backups, and secrets
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.pursuit-backup*
+.pursuit/
+data/
+logs/
+*.log
+
+# Credentials and local env
+.env
+.env.*
+*secret*
+*credential*
+*.key
+*.pem
+
+# Build outputs & dependencies (future toolchains)
+node_modules/
+dist/
+build/
+out/
+coverage/
+apps/*/vendor/
+apps/*/bin/
+apps/*/dist/
+*.exe
+apps/*/src-tauri/target/
+apps/android/.gradle/
+apps/android/build/
+apps/android/**/build/
+local.properties
+*.apk
+*.aab
+.DS_Store
+Thumbs.db

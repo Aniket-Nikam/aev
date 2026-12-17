@@ -1,0 +1,34 @@
+{
+  "name": "the-pursuit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Pursuit — Local-first personal learning, attention intelligence, and behavioural accountability operating system.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p apps/desktop-poc/ui/tsconfig.json --noEmit",
+    "test": "node --test tests/core.test.ts tests/db.test.ts tests/ui-contracts.test.ts tests/ai.test.ts tests/extensibility.test.ts tests/scale-100-disciplines.test.ts tests/comprehensive-edge-cases.test.ts tests/services-sync-protection.test.ts",
+    "poc:06": "node pocs/poc-06-sync-dedup.ts",
+    "poc:11": "node pocs/poc-11-ist-scheduler.ts",
+    "eval:groq": "node evals/groq-synthetic-eval.ts",
+    "validate:curriculum": "node docs/scripts/validate-curriculum.mjs",
+    "validate:schema": "node docs/schema/validate-schema.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}

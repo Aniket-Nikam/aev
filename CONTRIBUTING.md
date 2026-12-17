@@ -1,0 +1,1 @@
+Develop on feature/* or fix/* branches. Keep main stable. Use independent checkouts for concurrent work. Run the README checks, inspect both themes and review staged changes before committing. Public export branches must descend only from sanitized public commits. Never push private branch ancestry, tags or all refs.

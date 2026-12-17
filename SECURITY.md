@@ -1,0 +1,1 @@
+Keep runtime data, backups, tokens, personal notes and diagnostics outside source control. Never post private reports in public issues. Use synthetic reproductions. Do not enable collectors, pairing, live providers, startup or filtering without explicit consent.

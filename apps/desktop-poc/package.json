@@ -1,0 +1,9 @@
+{
+  "name": "@the-pursuit/desktop-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ui": "vite build --config ui/vite.config.ts"
+  }
+}
