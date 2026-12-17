@@ -36,3 +36,10 @@ local.properties
 *.aab
 .DS_Store
 Thumbs.db
+
+*.db-wal
+*.db-shm
+*.dpapi
+*.sqlite3*
+*.bak
+**/.gradle/

@@ -12,8 +12,10 @@
     "node": ">=24.13.0"
   },
   "scripts": {
+    "build": "vite build --config apps/desktop-poc/ui/vite.config.ts",
+    "preview": "node scripts/preview.mjs",
     "typecheck": "tsc --noEmit && tsc -p apps/desktop-poc/ui/tsconfig.json --noEmit",
-    "test": "node --test tests/core.test.ts tests/db.test.ts tests/ui-contracts.test.ts tests/ai.test.ts tests/extensibility.test.ts tests/scale-100-disciplines.test.ts tests/comprehensive-edge-cases.test.ts tests/services-sync-protection.test.ts",
+    "test": "node --test tests/core.test.ts tests/db.test.ts tests/ui-contracts.test.ts tests/ai.test.ts tests/extensibility.test.ts tests/scale-100-disciplines.test.ts tests/comprehensive-edge-cases.test.ts tests/services-sync-protection.test.ts tests/desk.test.ts",
     "poc:06": "node pocs/poc-06-sync-dedup.ts",
     "poc:11": "node pocs/poc-11-ist-scheduler.ts",
     "eval:groq": "node evals/groq-synthetic-eval.ts",

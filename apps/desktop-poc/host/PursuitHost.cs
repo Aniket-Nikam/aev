@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -64,13 +64,13 @@ namespace ThePursuit.DesktopPoc
             _distDir = Path.Combine(repoRoot, "apps", "desktop-poc", "dist");
             _schemaDir = Path.Combine(repoRoot, "docs", "schema");
             _workDir = workDir;
-            _dbPath = Path.Combine(workDir, "poc-runtime.sqlite");
+            _dbPath = Path.Combine(workDir, verifyMode ? "poc-runtime.sqlite" : "workspace.sqlite");
             _ipcToken = GenerateHexToken(32);
             _verifyMode = verifyMode;
             _verifyOutJson = verifyOutJson;
             _verifyShotPng = verifyShotPng;
 
-            this.Text = "The Pursuit — Option A Desktop Validation Host";
+            this.Text = "Learning workspace";
             this.Width = 980;
             this.Height = 720;
             this.StartPosition = FormStartPosition.CenterScreen;
@@ -131,7 +131,7 @@ namespace ThePursuit.DesktopPoc
             menu.MenuItems.Add("Exit Application (Clean Shutdown)", new EventHandler(delegate { RequestExitAsync(); }));
 
             _trayIcon = new NotifyIcon();
-            _trayIcon.Text = "The Pursuit — Option A PoC";
+            _trayIcon.Text = "Learning workspace";
             _trayIcon.Icon = CreateDynamicTrayIcon();
             _trayIcon.ContextMenu = menu;
             _trayIcon.DoubleClick += new EventHandler(delegate { RestoreWindow(); });
@@ -162,6 +162,7 @@ namespace ThePursuit.DesktopPoc
 
                 CoreWebView2 core = _webView.CoreWebView2;
                 _webview2Version = core.Environment.BrowserVersionString;
+                core.DocumentTitleChanged += delegate { if (!_verifyMode && core.DocumentTitle.Length > 0) { this.Text = core.DocumentTitle; _trayIcon.Text = this.Text.Substring(0, Math.Min(63, this.Text.Length)); } };
                 core.Settings.IsStatusBarEnabled = false;
                 core.Settings.AreDefaultContextMenusEnabled = true;
 
@@ -179,7 +180,7 @@ namespace ThePursuit.DesktopPoc
                 };
 
                 core.WebMessageReceived += OnWebMessageReceived;
-                core.Navigate(string.Format("http://127.0.0.1:{0}/index.html", _daemonPort));
+                core.Navigate(string.Format("http://127.0.0.1:{0}/index.html{1}", _daemonPort, _verifyMode ? "?probe" : ""));
 
                 if (_verifyMode)
                 {
@@ -588,13 +589,14 @@ namespace ThePursuit.DesktopPoc
                     }
                 }
 
+                if (!verifyMode) workDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ThePursuit", "desktop-public-v1");
                 Directory.CreateDirectory(workDir);
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 PursuitHostForm form = new PursuitHostForm(repoRoot, workDir, verifyMode, outJson, outPng);
                 Application.Run(form);
 
-                try { Directory.Delete(workDir, true); } catch { }
+                if (verifyMode) { try { Directory.Delete(workDir, true); } catch { } }
                 return 0;
             }
         }

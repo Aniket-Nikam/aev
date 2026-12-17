@@ -1,3 +1,4 @@
+import {Desk} from '../../../packages/services/src/desk.ts'
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -67,17 +68,31 @@ async function readJsonBody(req: http.IncomingMessage): Promise<Record<string, u
   }
 }
 
+const desk=new Desk(conn,appService,'dev-loq-poc');
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url || '/', 'http://127.0.0.1');
   const urlPath = urlObj.pathname;
 
   if (urlPath.startsWith('/api/')) {
-    if (!timingSafeTokenCheck(req.headers['x-pursuit-token'])) {
+    const preview = process.env.DESK_PREVIEW==='1' && DB_PATH===':memory:' && urlPath==='/api/desk' && req.headers.host==='127.0.0.1:'+REQUESTED_PORT && req.headers['x-preview']==='local' && (!req.headers.origin||req.headers.origin==='http://'+req.headers.host)
+    if (!preview && !timingSafeTokenCheck(req.headers['x-pursuit-token'])) {
       res.writeHead(401, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'unauthorized_loopback_caller' }));
       return;
     }
 
+    if(urlPath==='/api/desk'){
+      res.setHeader('Cache-Control','no-store')
+      res.setHeader('Content-Type','application/json')
+      try{
+        if(req.method==='POST'){
+          const body=await readJsonBody(req)
+          const created=desk.apply(body)
+          res.end(JSON.stringify({created}))
+        }else res.end(JSON.stringify(desk.snapshot()))
+      }catch{res.writeHead(400);res.end(JSON.stringify({error:'Invalid request'}))}
+      return
+    }
     if (req.method === 'GET' && urlPath === '/api/health') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({

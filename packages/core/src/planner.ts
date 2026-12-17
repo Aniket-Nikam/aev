@@ -111,7 +111,7 @@ export function generateAdaptiveDailyPlan(input: PlannerInput): GeneratedDailyPl
 
   const boundedAvail = Math.min(Math.max(0, input.available_minutes_input), minsRemainingBeforeCutoff);
   const energyAdjusted = Math.round(boundedAvail * ENERGY_SCALE[input.energy_level]);
-  const cappedByCutoff = Math.min(energyAdjusted, minsRemainingBeforeCutoff);
+  const cappedByCutoff = Math.min(energyAdjusted, boundedAvail);
   const breakReserve = Math.round(cappedByCutoff * 0.12);
   const netStudyMinutes = Math.max(15, cappedByCutoff - breakReserve);
 

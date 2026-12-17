@@ -18,11 +18,11 @@
     "packages/**/*.ts",
     "tests/**/*.ts",
     "pocs/**/*.ts",
-    "evals/**/*.ts"
+    "evals/**/*.ts", "apps/desktop-poc/daemon/**/*.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
-    "apps"
+    "apps/android-poc"
   ]
 }
